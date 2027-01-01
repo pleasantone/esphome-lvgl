@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PATH=\"$PATH:$HOME/.local/bin:/opt/homebrew/bin\"; h=\"$HOME/.claude/hooks/check-on-stop.sh\"; [ -x \"$h\" ] && command -v esphome >/dev/null || exit 0; exec \"$h\" tools/lint_configs.py",
+            "timeout": 120,
+            "statusMessage": "Linting the panel configs"
+          }
+        ]
+      }
+    ]
+  }
+}

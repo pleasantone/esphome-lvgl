@@ -107,6 +107,7 @@ offered; the scenarios in `tools/previews/` are personal.
 ## Checks
 
 The tools in `tools/` are the checks; run them rather than re-deriving them.
+A Stop hook (`.claude/settings.json`) runs `lint_configs.py` when files changed since the last pass.
 
 - `lint_configs.py` catches what builds fine and then misbehaves: an undefined `${var}` (the tile
   subscribes to the literal string), an icon missing from the subset (it renders blank), and a page without
