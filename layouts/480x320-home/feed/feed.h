@@ -285,6 +285,8 @@ inline bool &list_showing() {  // set by the chip list page's on_load / on_unloa
 // open after dark or for 30 min, a red weather alert. Each alert takes over once; OK acknowledges
 // the set on screen, and only an alert not in that set takes over again. The raw text is the key
 // (tokens unexpanded), so "Garage open 31 min" -> "32 min" is the same alert.
+// A backup pump running is red in the strip but never takes the screen: it is doing its job, and the
+// flood alerts cover it when it isn't enough.
 inline std::vector<Chip> &chips() {  // the latest chips_all, parsed
   static auto *v = new std::vector<Chip>();
   return *v;
@@ -297,7 +299,7 @@ inline bool life_safety(const Chip &c) { return c.icon == "smoke" || c.icon == "
 inline std::vector<Chip> act_chips(const std::vector<Chip> &chips) {
   std::vector<Chip> out;
   for (auto &c : chips)
-    if (c.level == "act") out.push_back(c);
+    if (c.level == "act" && c.icon != "pump") out.push_back(c);
   return out;
 }
 inline std::string &acked() {  // "\n"-joined raw texts acknowledged with OK

@@ -31,6 +31,7 @@ office-panel README lists home35 as a second consumer. `feed.h` documents the st
   garage/weather at the sleep clock's level at night. OK acknowledges the set by raw text (tokens
   unexpanded, so a counting garage stays one alert). It wraps `sleep_handler` to decline the idle sleep
   while unacknowledged, and holds the page via `idle_hold_page`. Printer errors don't take over here.
+  Pump chips stay red in the strip but never take over (`act_chips` in feed.h).
 - **Live tokens** `§<kind><epoch>§` are expanded and re-ticked by `feed::text()/tick()` (1s interval
   against `ha_time`), ported from office-panel/panel.h.
 - **Previews:** `tools/snapshot.py sdl-feed-{evening,off,alert}.yaml --all` publishes sample feed values
